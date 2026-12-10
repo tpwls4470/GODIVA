@@ -1872,7 +1872,71 @@
       .finale-content h2 { font-size: 32px; }
       .page-footer { flex-direction: column; gap: 8px; }
     }
-  </style>
+  :root {--content-width:1500px;--wide-gutter:max(clamp(36px,4vw,80px),calc((100% - var(--content-width))/2));--motion-ease:cubic-bezier(.2,.72,.24,1)}
+.page-canvas {max-width:none}
+main [id] {scroll-margin-top:80px}
+.pairing-notes {display:grid;align-content:center;background:var(--ivory-warm);padding:80px var(--wide-gutter);border-block:1px solid var(--line-light)}
+.pairing-notes h2 {margin-bottom:32px}
+.pairing-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.pairing-grid article {border-top:1px solid var(--gold-dark);padding-top:24px}
+.pairing-grid h3 {font-size:24px;margin-bottom:10px}
+.pairing-grid p {font-size:17px;color:var(--brown-soft);word-break:keep-all}
+.pairing-grid a {display:inline-block;margin-top:16px;text-decoration:underline;text-underline-offset:5px}
+@media(min-width:820px) {
+ .top-nav,.hero-inner,.sec-intro,.anatomy-stage,.sec-overview,.flavor-block,.sec-taste,.moments-overlay-top,.sec-store,.sec-finale {padding-inline:var(--wide-gutter)}
+ .hero-floating-note,.overview-ghost {right:var(--wide-gutter)}
+ .cutting-overlay-card {left:var(--wide-gutter)}
+ .hero-main-stage {max-width:780px}
+ .hero-main-stage h1 {font-size:clamp(60px,5.55vw,106px)}
+ .hero-lead {max-width:580px;font-size:clamp(17px,1.1vw,22px)}
+ .intro-asymmetric {grid-template-columns:minmax(0,44fr) minmax(0,56fr)}
+ .anatomy-stage,.flavor-fruit {grid-template-columns:minmax(0,46fr) minmax(0,54fr)}
+ .flavor-gelato {grid-template-columns:minmax(0,52fr) minmax(0,48fr)}
+ .sec-title,.flavor-name {font-size:clamp(37px,3.25vw,62px)}
+ .sec-desc,.flavor-desc {font-size:clamp(16px,1.06vw,20px)}
+ .cutting-fullbleed {height:465px}
+ .loupe-wrap {width:clamp(310px,30vw,510px);height:auto;aspect-ratio:1}
+ .trio-plate-frame img {height:clamp(320px,24vw,460px)}
+ .intro-arch-photo img {height:clamp(470px,36vw,650px)}
+ .praline-photo-bleed {border-radius:26px;border-left:1px solid var(--line-dark)}
+ .praline-photo-bleed img,.fruit-arch-frame img,.gelato-photo-frame img {height:clamp(440px,32vw,590px)}
+ .fruit-arch-frame {border-radius:45% 45% 20px 20px / 52% 52% 20px 20px}
+ .moments-bottom-bar {margin-inline:var(--wide-gutter)}
+ .sec-hero {min-height:1035px}
+ .sec-intro {min-height:955px}
+ .sec-anatomy {min-height:1220px}
+ .sec-overview {min-height:820px}
+ .flavor-block {min-height:752px}
+ .sec-taste {min-height:820px}
+ .sec-moments {min-height:930px}
+ .pairing-notes {min-height:420px}
+ .sec-store {min-height:730px}
+ .sec-finale {min-height:656px}
+}
+@media(max-width:819px) {
+ .pairing-notes {padding:58px 24px}
+ .pairing-grid {grid-template-columns:1fr;gap:24px}
+}
+.reveal {opacity:1;transform:none}
+@media(prefers-reduced-motion:no-preference) {
+ .motion-ready .reveal {transition:opacity .72s var(--motion-ease),transform .8s var(--motion-ease),clip-path .9s var(--motion-ease);transition-delay:var(--enter-delay,0ms)}
+ .motion-ready .reveal:not(.visible):not(:focus-within) {opacity:0;transform:translateY(42px)}
+ .motion-ready .reveal[data-enter=left]:not(.visible):not(:focus-within) {transform:translateX(-44px)}
+ .motion-ready .reveal[data-enter=right]:not(.visible):not(:focus-within) {transform:translateX(44px)}
+ .motion-ready .reveal[data-enter=wipe] {clip-path:inset(0)}
+ .motion-ready .reveal[data-enter=wipe]:not(.visible):not(:focus-within) {transform:none;clip-path:inset(0 0 100% 0)}
+ .hero-main-stage h1,.hero-lead,.hero-cta-row {animation:hero-rise .92s var(--motion-ease) both}
+ .hero-lead {animation-delay:150ms}
+ .hero-cta-row {animation-delay:260ms}
+ @keyframes hero-rise {from {opacity:0;transform:translateY(28px)}}
+ @supports(animation-timeline:view()) {
+  .moments-bg img {animation:pairing-drift linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+  @keyframes pairing-drift {from {transform:scale(1.09) translateY(-2%)} to {transform:scale(1.09) translateY(2%)}}
+ }
+}
+@media(prefers-reduced-motion:reduce) {html {scroll-behavior:auto}.marquee-track {animation:none}}
+@media print {.motion-ready .reveal {opacity:1!important;transform:none!important;clip-path:none!important}}
+</style>
 </head>
 <body>
   <div class="page-canvas">
@@ -2360,7 +2424,15 @@
       <!-- =================================================================
            8. 매장 안내 — FLAGSHIP INVITATION TICKET (7,500 – 8,250px)
            ================================================================= -->
-      <section id="store" class="sec-store">
+      <section class="pairing-notes" aria-labelledby="pairing-title">
+  <h2 class="sec-title reveal" id="pairing-title">모찌에 어울리는 한 잔</h2>
+  <div class="pairing-grid">
+    <article class="reveal"><h3>프랄린과 에스프레소</h3><p>구운 아몬드의 고소함에 짧고 진한 에스프레소를 곁들여 보세요.</p><a href="#menu-praline">아몬드 프랄린 보기</a></article>
+    <article class="reveal"><h3>생과일과 홍차</h3><p>깔끔한 홍차 한 모금 뒤에 과일과 초콜릿의 조합을 즐겨 보세요.</p><a href="#menu-fruit">생과일 모찌 보기</a></article>
+    <article class="reveal"><h3>젤라또와 따뜻한 라테</h3><p>차가운 젤라또에 따뜻한 라테를 곁들이면 온도 차가 느껴져요.</p><a href="#menu-gelato">젤라또 모찌 보기</a></article>
+  </div>
+</section>
+<section id="store" class="sec-store">
         <div class="store-ticket reveal">
           <div class="store-ticket-head">
             <div>
@@ -2550,7 +2622,7 @@
         if (!el) return;
         const navOffset = 68;
         const top = el.getBoundingClientRect().top + window.pageYOffset - navOffset;
-        window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+        window.scrollTo({ top: Math.max(0, top), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
         if (highlight) {
           document.querySelectorAll(".flavor-block.highlight-pulse").forEach(function (item) {
             item.classList.remove("highlight-pulse");
@@ -2680,7 +2752,25 @@
       onScroll();
 
       /* 8. Scroll-reveal editorial animation */
-      const reveals = document.querySelectorAll(".reveal");
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+const effects = [
+  ["left", ".intro-copy-col, .overview-head-row"],
+  ["right", ".intro-arch-stage, .praline-card-overlap, .fruit-arch-wrap"],
+  ["wipe", ".trio-showcase-wrap, .praline-photo-bleed, .gelato-visual-stack"]
+];
+effects.forEach(([effect, selector]) => document.querySelectorAll(selector).forEach(el => {
+  el.classList.add("reveal");
+  el.dataset.enter = effect;
+}));
+document.querySelectorAll(".overview-jump-grid, .taste-bento-grid, .pairing-grid").forEach(group => {
+  Array.from(group.children).forEach((el, index) => {
+    el.classList.add("reveal");
+    el.style.setProperty("--enter-delay", (index * 105) + "ms");
+  });
+});
+if ("IntersectionObserver" in window) document.documentElement.classList.add("motion-ready");
+
+const reveals = document.querySelectorAll(".reveal");
       if ("IntersectionObserver" in window) {
         const io = new IntersectionObserver(
           function (entries) {
