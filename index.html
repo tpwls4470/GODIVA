@@ -1448,6 +1448,7 @@
       overflow: hidden;
       width: 100%;
       background: var(--ivory-paper);
+      color: var(--brown-deep);
       border: 1.5px solid var(--line-light);
       border-radius: 22px;
       padding: 34px 38px;
@@ -2119,6 +2120,8 @@
       .previsit-grid { grid-template-columns: 1fr; }
       .store-ticket-head { flex-direction: column; align-items: flex-start; padding: 36px 28px; }
       .store-ticket-body { padding: 32px 28px; }
+      .store-cta-col { flex-direction: row; min-width: 0; gap: 10px; }
+      .store-cta-col button { white-space: nowrap; }
       .overview-head-row { flex-direction: column; align-items: flex-start; }
     }
 
@@ -2203,13 +2206,13 @@
       .faq-q-text { font-size: 16px; line-height: 1.4; }
       .faq-plus { flex-shrink: 0; }
       .modal-head, .modal-body { padding: 12px; }
-      .store-cta-col { min-width: 0; }
       .modal-head { gap: 10px; }
       .modal-head h3 { font-size: clamp(14px, 4.1vw, 21px); line-height: 1.4; }
       .page-footer { flex-direction: column; gap: 10px; margin-top: 24px; text-align: center; }
     }
 
     @media (max-width: 480px) {
+      .store-cta-col button { padding-inline: 10px; font-size: 14px; }
       .flavor-name, .preview-title, .sec-title, .store-name, .finale-center h2,
       .cutting-copy-box h2, .hero-copy h1 { line-height: 1.4; }
     }
