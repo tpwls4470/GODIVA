@@ -432,270 +432,6 @@
     .delay-3 { transition-delay: 0.36s; }
 
     /* =====================================================================
-       SECTION 1: FULL-BLEED 1920px HERO POSTER WITH SCROLL DEPTH (1,080px)
-       ===================================================================== */
-    .sec-hero {
-      position: relative;
-      min-height: 1080px;
-      padding-top: 76px;
-      background: var(--brown-deep);
-      color: var(--ivory);
-      overflow: hidden;
-      display: flex;
-      align-items: stretch;
-    }
-
-    .hero-bg-photo {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      will-change: transform;
-    }
-
-    .hero-bg-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 64% 46%;
-      transform: scale(1.12);
-      transition: transform 2.2s var(--ease-expo);
-      filter: contrast(1.06) brightness(0.86);
-    }
-
-    .sec-hero.loaded .hero-bg-photo img {
-      transform: scale(1.02);
-    }
-
-    .hero-bg-photo::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(90deg, rgba(23, 12, 8, 0.94) 0%, rgba(38, 22, 17, 0.8) 35%, rgba(38, 22, 17, 0.26) 66%, rgba(23, 12, 8, 0.35) 100%),
-        linear-gradient(180deg, rgba(23, 12, 8, 0.48) 0%, transparent 26%, rgba(23, 12, 8, 0.9) 100%);
-    }
-
-    .hero-inner {
-      position: relative;
-      z-index: 5;
-      padding-top: 64px;
-      padding-bottom: 54px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: calc(1080px - 76px);
-      will-change: transform, opacity;
-    }
-
-    .hero-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .hero-location {
-      font-size: 12px;
-      letter-spacing: 0.2em;
-      color: var(--gold-light);
-    }
-
-    .vertical-rail {
-      writing-mode: vertical-rl;
-      font-size: 11px;
-      letter-spacing: 0.3em;
-      color: rgba(226, 201, 154, 0.68);
-      user-select: none;
-    }
-
-    .hero-center-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      align-items: end;
-      gap: 48px;
-      margin: 48px 0;
-    }
-
-    .hero-copy { position: relative; }
-
-    .hero-ghost {
-      position: absolute;
-      top: -86px;
-      left: -18px;
-      font-family: var(--font-serif);
-      font-size: 170px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: rgba(226, 201, 154, 0.055);
-      line-height: 0.85;
-      pointer-events: none;
-      user-select: none;
-    }
-
-    .hero-copy h1 {
-      font-family: var(--font-serif);
-      font-size: clamp(44px, 4.6vw, 82px);
-      line-height: 1.15;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      color: var(--ivory);
-      margin-top: 20px;
-      word-break: keep-all;
-      text-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
-    }
-
-    .hero-copy h1 em {
-      font-style: normal;
-      color: var(--gold-light);
-    }
-
-    .hero-lead {
-      margin-top: 28px;
-      font-size: clamp(16px, 1.25vw, 20px);
-      line-height: 1.82;
-      color: rgba(251, 244, 233, 0.88);
-      max-width: 520px;
-      word-break: keep-all;
-    }
-
-    .hero-cta-row {
-      margin-top: 44px;
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-
-    .hero-floating-card {
-      justify-self: end;
-      background: rgba(23, 12, 8, 0.72);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(196, 163, 106, 0.42);
-      border-radius: 18px;
-      padding: 24px 28px;
-      max-width: 340px;
-      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.46);
-    }
-
-    .hero-floating-card span {
-      display: block;
-      font-size: 11px;
-      letter-spacing: 0.24em;
-      color: var(--gold-light);
-      margin-bottom: 8px;
-    }
-
-    .hero-floating-card strong {
-      display: block;
-      font-family: var(--font-serif);
-      font-size: 20px;
-      color: var(--ivory);
-      margin-bottom: 8px;
-    }
-
-    .hero-floating-card p {
-      font-size: 14px;
-      color: rgba(251, 244, 233, 0.76);
-      line-height: 1.65;
-    }
-
-    .hero-bottom-bar {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr) auto;
-      gap: 24px;
-      align-items: center;
-      padding: 24px 34px;
-      background: rgba(23, 12, 8, 0.68);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(196, 163, 106, 0.26);
-      border-radius: 16px;
-    }
-
-    .hero-stat {
-      border-right: 1px solid rgba(196, 163, 106, 0.18);
-      padding-right: 20px;
-    }
-
-    .hero-stat strong {
-      display: block;
-      font-family: var(--font-serif);
-      font-size: 17px;
-      color: var(--gold-light);
-      margin-bottom: 4px;
-    }
-
-    .hero-stat span {
-      font-size: 13.5px;
-      color: rgba(251, 244, 233, 0.74);
-    }
-
-    .scroll-cue {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 11px;
-      letter-spacing: 0.24em;
-      color: var(--gold-light);
-    }
-
-    .scroll-cue-dot {
-      width: 24px;
-      height: 38px;
-      border-radius: 999px;
-      border: 1.5px solid var(--gold);
-      position: relative;
-    }
-
-    .scroll-cue-dot::after {
-      content: "";
-      position: absolute;
-      top: 7px;
-      left: 50%;
-      width: 4px;
-      height: 8px;
-      border-radius: 999px;
-      background: var(--gold-light);
-      transform: translateX(-50%);
-      animation: wheelDrop 1.8s ease-in-out infinite;
-    }
-
-    @keyframes wheelDrop {
-      0% { transform: translate(-50%, 0); opacity: 1; }
-      70% { transform: translate(-50%, 14px); opacity: 0.2; }
-      100% { transform: translate(-50%, 0); opacity: 1; }
-    }
-
-    /* Kinetic Marquee Ribbon */
-    .marquee-bar {
-      background: #1B0E0A;
-      border-top: 1px solid var(--line-dark);
-      border-bottom: 1px solid var(--line-dark);
-      overflow: hidden;
-      white-space: nowrap;
-      padding: 15px 0;
-    }
-
-    .marquee-track {
-      display: inline-flex;
-      gap: 44px;
-      animation: marqueeScroll 24s linear infinite;
-      font-size: 12px;
-      letter-spacing: 0.28em;
-      color: var(--gold-light);
-      font-weight: 600;
-    }
-
-    .marquee-track span::after {
-      content: "✦";
-      margin-left: 44px;
-      color: var(--gold);
-    }
-
-    @keyframes marqueeScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    /* =====================================================================
        SECTION 2: SCROLL-SCRUBBED TEXT FILL + DRIFTING TYPO + EXPAND CURTAIN
        ===================================================================== */
     .sec-intro {
@@ -2095,15 +1831,12 @@
     @media (max-width: 1120px) {
       .inner-1500 { padding: 0 28px; }
       .nav-links { gap: 22px; }
-      .hero-center-grid, .intro-split-top, .anatomy-sticky-wrap, .trio-showcase-grid,
+      .intro-split-top, .anatomy-sticky-wrap, .trio-showcase-grid,
       .flavor-grid, .flavor-grid.reverse, .taste-sticky-layout, .faq-layout {
         grid-template-columns: minmax(0, 1fr);
         gap: 36px;
       }
       .anatomy-sticky-left, .taste-sticky-left, .faq-sticky-left { position: static; }
-      .hero-floating-card { justify-self: start; }
-      .hero-bottom-bar { grid-template-columns: 1fr; }
-      .hero-stat { border-right: none; border-bottom: 1px solid rgba(196, 163, 106, 0.16); padding: 0 0 12px; }
       .previsit-grid { grid-template-columns: 1fr; }
       .store-ticket-head { flex-direction: column; align-items: flex-start; padding: 36px 28px; }
       .store-ticket-body { padding: 32px 28px; }
@@ -2126,26 +1859,25 @@
       .mobile-drawer { max-height: calc(100dvh - 80px); overflow-y: auto; }
       .mobile-drawer a { padding-inline: 10px; }
 
-      .sec-hero, .sec-intro, .sec-anatomy, .sec-overview, .flavor-chapter,
+      .sec-intro, .sec-anatomy, .sec-overview, .flavor-chapter,
       .sec-taste, .sec-moments, .sec-store, .sec-faq, .sec-finale { min-height: auto; }
 
       .sec-intro, .sec-overview, .flavor-chapter, .sec-taste, .sec-store, .sec-faq, .sec-finale {
         padding-block: var(--mobile-section-space);
       }
 
-      .hero-inner, .moments-inner, .finale-inner { min-height: auto; gap: 24px; }
-      .hero-inner, .moments-inner, .anatomy-sticky-wrap { padding-block: var(--mobile-section-space); }
-      .hero-center-grid, .intro-split-top, .anatomy-sticky-wrap, .trio-showcase-grid,
+      .moments-inner, .finale-inner { min-height: auto; gap: 24px; }
+      .moments-inner, .anatomy-sticky-wrap { padding-block: var(--mobile-section-space); }
+      .intro-split-top, .anatomy-sticky-wrap, .trio-showcase-grid,
       .flavor-grid, .flavor-grid.reverse, .taste-sticky-layout, .faq-layout { gap: 24px; }
 
-      .hero-copy h1, .sec-title, .cutting-copy-box h2, .store-name, .finale-center h2 {
+      .sec-title, .cutting-copy-box h2, .store-name, .finale-center h2 {
         font-size: clamp(19px, 6.1vw, 30px);
         line-height: 1.3;
         white-space: nowrap;
       }
 
-      .hero-copy h1 { font-size: clamp(23px, 7vw, 36px); }
-      .hero-copy h1 .mask-line, .sec-intro .mask-line { display: inline-block; vertical-align: top; }
+      .sec-intro .mask-line { display: inline-block; vertical-align: top; }
       .desktop-title-break { display: none; }
       .sec-intro .sec-title, .overview-head-row .sec-title, .finale-center h2 {
         font-size: clamp(17px, 5.6vw, 29px);
@@ -2156,17 +1888,15 @@
       .taste-craving-text { font-size: clamp(14px, 4.1vw, 18px); white-space: nowrap; }
       .taste-pick-sub { font-size: 16px; line-height: 1.4; white-space: nowrap; }
 
-      .hero-lead, .sec-desc, .cutting-copy-box p, .layer-card p, .preview-copy,
+      .sec-desc, .cutting-copy-box p, .layer-card p, .preview-copy,
       .flavor-desc, .pairing-result, .store-addr, .store-meta, .previsit-card p,
-      .hero-floating-card p, .hero-stat strong,
       .faq-panel-inner, .finale-sub { font-size: 16px; line-height: 1.4; }
 
-      .eyebrow, .hero-location, .hero-floating-card span, .flavor-index,
-      .preview-num, .taste-tag, .note-val, .page-footer, .hero-stat span,
-      .layer-badge, .scroll-cue, .hotspot-pin, .previsit-title { font-size: 14px; line-height: 1.4; }
-      .hero-location { letter-spacing: 0.08em; }
-      .hero-cta-row, .tasting-notes, .finale-actions { margin-top: 22px; }
-      .hero-cta-row, .finale-actions, .pairing-btns { gap: 10px; }
+      .eyebrow, .flavor-index,
+      .preview-num, .taste-tag, .note-val, .page-footer,
+      .layer-badge, .hotspot-pin, .previsit-title { font-size: 14px; line-height: 1.4; }
+      .tasting-notes, .finale-actions { margin-top: 22px; }
+      .finale-actions, .pairing-btns { gap: 10px; }
       .btn-gold, .btn-ghost-light { padding: 12px 14px; font-size: 16px; line-height: 1.4; }
 
       .expand-frame { width: 100% !important; }
@@ -2175,7 +1905,7 @@
       .loupe-wrap { width: min(100%, 300px); margin: 20px auto 0; }
       .layer-card, .flavor-praline .flavor-content-card, .trio-preview-panel,
       .moments-floating-card, .moments-pairing-bar, .store-ticket-head,
-      .store-ticket-body, .previsit-card, .hero-floating-card, .hero-bottom-bar {
+      .store-ticket-body, .previsit-card {
         padding: var(--mobile-card-padding);
       }
 
@@ -2203,7 +1933,112 @@
     @media (max-width: 480px) {
       .store-cta-col button { padding-inline: 10px; font-size: 14px; }
       .flavor-name, .preview-title, .sec-title, .store-name, .finale-center h2,
-      .cutting-copy-box h2, .hero-copy h1 { line-height: 1.4; }
+      .cutting-copy-box h2 { line-height: 1.4; }
+    }
+
+    /* GODIVA editorial layout */
+    .page-shell { overflow: clip; }
+    .top-nav, .top-nav.scrolled {
+      background: var(--ivory-paper);
+      color: var(--brown-deep);
+      box-shadow: none;
+    }
+
+    .top-nav .nav-links a { color: var(--brown-deep); }
+    .top-nav .nav-links a:hover, .top-nav .nav-links a.active { color: var(--gold-dark); }
+    .godiva-svg-nav { filter: brightness(.65); }
+    #lineup-overview { scroll-margin-top: 76px; }
+    .nav-map-pill, .nav-menu-btn {
+      color: var(--brown-deep);
+      background: var(--ivory-warm);
+      border-radius: 8px;
+    }
+
+    .mochi-story {
+      --stage-gutter: clamp(10px, 2.4vw, 42px);
+      position: relative;
+      min-height: 210svh;
+      padding: 82px var(--stage-gutter) 24px;
+      background: var(--ivory-paper);
+    }
+
+    .story-stage {
+      position: sticky;
+      top: 76px;
+      isolation: isolate;
+      display: grid;
+      align-items: end;
+      min-height: max(385px, calc(100svh - 108px));
+      overflow: hidden;
+      border-radius: clamp(12px, 2vw, 30px);
+      background: var(--brown-deep);
+      color: var(--ivory-paper);
+    }
+
+    .story-photos, .story-photo, .story-photos::after { position: absolute; inset: 0; }
+    .story-photos { z-index: -1; }
+    .story-photos::after {
+      content: "";
+      background: linear-gradient(0deg, rgba(23,12,8,.91), rgba(23,12,8,.29) 47%, transparent 76%);
+    }
+
+    .story-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 47%;
+      opacity: 0;
+      transform: scale(1.055);
+      transition: opacity .64s ease, transform 1.35s var(--ease-expo);
+    }
+
+    .story-photo.is-current { opacity: 1; transform: scale(1); }
+    .story-content { padding: clamp(26px, 6vw, 100px); }
+    .story-kicker { color: var(--gold-light); letter-spacing: .16em; font-size: 14px; font-weight: 700; }
+    .story-content h1 {
+      margin-top: 12px;
+      font-family: var(--font-serif);
+      font-size: clamp(27px, 6.1vw, 96px);
+      line-height: 1.1;
+      letter-spacing: -.045em;
+      white-space: nowrap;
+    }
+
+    .story-content p { margin-top: 12px; min-height: 2.8em; font-size: clamp(16px, 2vw, 22px); line-height: 1.4; }
+    .story-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .story-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 10px 15px;
+      border: 1px solid var(--gold-light);
+      border-radius: 8px;
+      background: var(--gold-light);
+      color: var(--brown-deep);
+      font: 700 14px/1.4 var(--font-sans);
+    }
+    .story-link-secondary { background: var(--brown-deep); color: var(--ivory-paper); }
+    .story-progress { position: absolute; right: clamp(18px, 4vw, 64px); bottom: 40px; display: grid; gap: 7px; }
+    .story-progress span { width: 18px; height: 2px; background: rgba(251,244,233,.5); }
+    .story-progress .is-current { background: var(--gold-light); }
+
+    @media (min-width: 821px) {
+      .sec-intro, .sec-overview, .flavor-chapter, .sec-taste, .sec-store, .sec-faq {
+        min-height: auto;
+        padding-block: clamp(76px, 8vw, 136px);
+      }
+    }
+
+    @media (max-width: 820px) {
+      .story-content { padding: 20px 16px 38px; }
+      .story-progress { inset: auto auto 16px 16px; display: flex; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mochi-story { min-height: auto; }
+      .story-stage { position: relative; top: auto; }
+      .story-photo { transition: none; }
     }
 
   </style>
@@ -2252,90 +2087,29 @@
     </div>
 
     <main>
-      <!-- =================================================================
-           1. HERO FULL-BLEED 1920px POSTER WITH SCROLL DEPTH
-           ================================================================= -->
-      <section id="hero" class="sec-hero">
-        <div class="hero-bg-photo" id="hero-bg-layer">
-          <img
-            src="images/hero-praline.webp"
-            alt="반으로 자른 고디바 초콜릿 아몬드 프랄린 모찌 단면과 통모찌"
-          />
-        </div>
-
-        <div class="inner-1500 hero-inner" id="hero-fg-layer">
-          <div class="hero-top-row">
-            <span class="hero-location">GODIVA BELGIUM 1926 · JAMSIL LOTTE WORLD MALL</span>
-            <span class="vertical-rail">CHOCOLATE MOCHI EDITION</span>
+      <section id="hero" class="mochi-story" aria-labelledby="mochi-story-title">
+        <div class="story-stage">
+          <div class="story-photos" aria-hidden="true">
+            <img class="story-photo is-current" src="images/hero-praline.webp" alt="" fetchpriority="high" />
+            <img class="story-photo" src="images/mochi-collection.webp" alt="" />
+            <img class="story-photo" src="images/coffee-and-mochi.webp" alt="" />
           </div>
 
-          <div class="hero-center-grid">
-            <div class="hero-copy fx-rise in-view">
-              <span class="hero-ghost" aria-hidden="true">MOCHI</span>
-              <span class="eyebrow drawn">SIGNATURE DESSERT</span>
-              <h1>
-                <span class="mask-line in-view"><span class="mask-line-inner">쫀득한 한입,</span></span>
-                <span class="mask-line in-view"><span class="mask-line-inner" style="transition-delay:0.16s;"><em>진한 초콜릿</em></span></span>
-              </h1>
-              <p class="hero-lead">
-                부드러운 찹쌀피에 담은 고디바 초콜릿.<br />
-                한입 베어 물면 펼쳐지는 모찌의 매력.
-              </p>
-              <div class="hero-cta-row">
-                <button type="button" class="btn-gold" data-scroll-target="lineup-overview">
-                  모찌 종류 보기 <span aria-hidden="true">↓</span>
-                </button>
-                <button type="button" class="btn-ghost-light" data-open-map>
-                  잠실 매장 위치 보기
-                </button>
-              </div>
-            </div>
-
-            <div class="hero-floating-card fx-rise delay-2 in-view">
-              <span>FEATURED CROSS-SECTION</span>
-              <strong>초콜릿 아몬드 프랄린 모찌</strong>
-              <p>반으로 자른 단면 위로 흐르는 진한 벨기에 가나슈와 고소한 구운 아몬드의 조화</p>
+          <div class="story-content">
+            <span class="story-kicker">GODIVA · MOCHI COLLECTION</span>
+            <h1 id="mochi-story-title">초콜릿을 담은 모찌</h1>
+            <p id="story-caption">쫀득한 찹쌀피 속, 진한 가나슈 한입.</p>
+            <div class="story-actions">
+              <a class="story-link" href="#lineup-overview">세 가지 맛 보기 <span aria-hidden="true">↓</span></a>
+              <button type="button" class="story-link story-link-secondary" data-open-map>잠실 매장 안내</button>
             </div>
           </div>
 
-          <div class="hero-bottom-bar fx-rise delay-3 in-view">
-            <div class="hero-stat">
-              <strong>01 · 쫀득한 찹쌀피</strong>
-              <span>손끝에 닿는 부드럽고 탄력 있는 식감</span>
-            </div>
-            <div class="hero-stat">
-              <strong>02 · 진한 초콜릿 가나슈</strong>
-              <span>입안 가득 퍼지는 고디바만의 깊은 풍미</span>
-            </div>
-            <div class="hero-stat">
-              <strong>03 · 잠실 롯데월드몰점</strong>
-              <span>아몬드 프랄린 · 생과일 · 젤라또 3종</span>
-            </div>
-            <div class="scroll-cue" aria-hidden="true">
-              <span class="scroll-cue-dot"></span>
-              <span>SCROLL</span>
-            </div>
+          <div class="story-progress" aria-hidden="true">
+            <span class="is-current"></span><span></span><span></span>
           </div>
         </div>
       </section>
-
-      <!-- Kinetic Marquee -->
-      <div class="marquee-bar" aria-hidden="true">
-        <div class="marquee-track">
-          <span>GODIVA BELGIUM 1926</span>
-          <span>쫀득한 한입 진한 초콜릿</span>
-          <span>ALMOND PRALINE MOCHI</span>
-          <span>FRESH FRUIT MOCHI</span>
-          <span>CHOCOLATE GELATO MOCHI</span>
-          <span>JAMSIL LOTTE WORLD MALL B1F</span>
-          <span>GODIVA BELGIUM 1926</span>
-          <span>쫀득한 한입 진한 초콜릿</span>
-          <span>ALMOND PRALINE MOCHI</span>
-          <span>FRESH FRUIT MOCHI</span>
-          <span>CHOCOLATE GELATO MOCHI</span>
-          <span>JAMSIL LOTTE WORLD MALL B1F</span>
-        </div>
-      </div>
 
       <!-- =================================================================
            2. BRAND STORY — SCRUBBED TEXT FILL + DRIFT TYPO + EXPAND CURTAIN
@@ -2909,12 +2683,7 @@
       const STORE_ADDRESS = "서울 송파구 올림픽로 300, 롯데월드몰 지하 1층";
       const STORE_COORDS = [37.5125, 127.1027778];
 
-      /* 0. Hero entry animation */
-      window.addEventListener("load", function () {
-        const hero = document.getElementById("hero");
-        if (hero) hero.classList.add("loaded");
-        updateTabSlider();
-      });
+      window.addEventListener("load", updateTabSlider);
 
       /* 1. Toast */
       const toastEl = document.getElementById("toast-bar");
@@ -3225,8 +2994,17 @@
       /* 10. Scroll-Scrubbed Kinetic Effects Engine */
       const progressEl = document.getElementById("scroll-progress-fill");
       const topNav = document.getElementById("top-nav");
-      const heroBgLayer = document.getElementById("hero-bg-layer");
-      const heroFgLayer = document.getElementById("hero-fg-layer");
+      const story = document.getElementById("hero");
+      const storyPhotos = story.querySelectorAll(".story-photo");
+      const storyMarkers = story.querySelectorAll(".story-progress span");
+      const storyCaption = document.getElementById("story-caption");
+      const storyCaptions = [
+        "쫀득한 찹쌀피 속, 진한 가나슈 한입.",
+        "아몬드 프랄린, 생과일, 젤라또. 세 가지 모찌.",
+        "좋아하는 커피와 함께 즐기는 작은 디저트."
+      ];
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let activeScene = 0;
       const expandFrame = document.getElementById("scroll-expand-frame");
       const introDriftBg = document.getElementById("intro-drift-bg");
       const scrubLines = Array.from(document.querySelectorAll(".scrub-text"));
@@ -3248,16 +3026,17 @@
           topNav.classList.toggle("scrolled", scrollY > 40);
         }
 
-        /* Hero Depth Parallax (0 -> 1000px) */
-        if (window.innerWidth > 820 && scrollY < 1100) {
-          if (heroBgLayer) {
-            heroBgLayer.style.transform = "translateY(" + (scrollY * 0.24).toFixed(1) + "px)";
-          }
-          if (heroFgLayer) {
-            const fade = Math.max(0.25, 1 - scrollY / 950);
-            heroFgLayer.style.transform = "translateY(" + (-scrollY * 0.08).toFixed(1) + "px)";
-            heroFgLayer.style.opacity = fade.toFixed(3);
-          }
+        const travel = story.offsetHeight - story.firstElementChild.offsetHeight;
+        const progress = travel > 0 ? (scrollY - story.offsetTop) / travel : 0;
+        const scene = reducedMotion.matches ? 0 : Math.min(storyPhotos.length - 1,
+          Math.max(0, Math.floor(progress * storyPhotos.length)));
+        if (scene !== activeScene) {
+          storyPhotos[activeScene].classList.remove("is-current");
+          storyMarkers[activeScene].classList.remove("is-current");
+          storyPhotos[scene].classList.add("is-current");
+          storyMarkers[scene].classList.add("is-current");
+          storyCaption.textContent = storyCaptions[scene];
+          activeScene = scene;
         }
 
         /* Section 2: Scrubbed Gradient Text Fill (0% -> 100% left-to-right fill) */
@@ -3322,6 +3101,8 @@
       }
 
       window.addEventListener("scroll", handleScroll, { passive: true });
+      window.addEventListener("resize", handleScroll);
+      reducedMotion.addEventListener("change", handleScroll);
       handleScroll();
 
       /* 11. IntersectionObserver for Diverse Motion Classes */
