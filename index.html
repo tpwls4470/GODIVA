@@ -399,32 +399,6 @@
       transform: translateX(0);
     }
 
-    /* 4. Arch Iris-Bloom Upward Reveal */
-    .fx-iris-bloom {
-      opacity: 0.25;
-      clip-path: inset(38% 0% 0% 0% round 320px 320px 24px 24px);
-      transform: translateY(48px) scale(0.94);
-      transition: clip-path 1.2s var(--ease-expo), transform 1.2s var(--ease-expo), opacity 0.9s ease;
-    }
-    .fx-iris-bloom.in-view {
-      opacity: 1;
-      clip-path: inset(0% 0% 0% 0% round 320px 320px 24px 24px);
-      transform: translateY(0) scale(1);
-    }
-
-    /* 5. Chilled Blur-to-Sharp Crystallize Reveal */
-    .fx-frost-focus {
-      opacity: 0;
-      filter: blur(18px) brightness(1.12);
-      transform: scale(1.08);
-      transition: filter 1.25s var(--ease-expo), transform 1.25s var(--ease-expo), opacity 0.9s ease;
-    }
-    .fx-frost-focus.in-view {
-      opacity: 1;
-      filter: blur(0px) brightness(1);
-      transform: scale(1);
-    }
-
     /* 6. 3D Perspective Ticket Unfold */
     .fx-unfold-3d {
       opacity: 0;
@@ -519,15 +493,7 @@
       justify-content: space-between;
     }
 
-    .hero-crest-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 20px;
-      border-radius: 999px;
-      background: rgba(23, 12, 8, 0.62);
-      border: 1px solid rgba(196, 163, 106, 0.38);
-      backdrop-filter: blur(10px);
+    .hero-location {
       font-size: 12px;
       letter-spacing: 0.2em;
       color: var(--gold-light);
@@ -1316,6 +1282,24 @@
 
     .flavor-photo-card:hover img {
       transform: scale(1.05);
+    }
+
+    /* Animate the image inside its frame so scroll detection stays stable. */
+    @media (prefers-reduced-motion: no-preference) {
+      .photo-motion img {
+        transition: translate 1s var(--ease-expo), rotate 1s var(--ease-expo),
+          scale 1s var(--ease-expo), opacity 0.55s ease, transform 0.9s var(--ease-expo);
+      }
+
+      .photo-motion.photo-outside img {
+        translate: var(--photo-x, -12%) var(--photo-y, 10%);
+        rotate: var(--photo-angle, -9deg);
+        scale: 1.12;
+        opacity: 0;
+      }
+
+      .photo-motion.from-right { --photo-x: 14%; --photo-angle: 10deg; }
+      .photo-motion.from-bottom { --photo-x: 0%; --photo-y: 24%; --photo-angle: -6deg; }
     }
 
     .flavor-content-card {
@@ -2177,10 +2161,10 @@
       .hero-floating-card p, .hero-stat strong,
       .faq-panel-inner, .finale-sub { font-size: 16px; line-height: 1.4; }
 
-      .eyebrow, .hero-crest-badge, .hero-floating-card span, .flavor-index,
+      .eyebrow, .hero-location, .hero-floating-card span, .flavor-index,
       .preview-num, .taste-tag, .note-val, .page-footer, .hero-stat span,
       .layer-badge, .scroll-cue, .hotspot-pin, .previsit-title { font-size: 14px; line-height: 1.4; }
-      .hero-crest-badge { letter-spacing: 0.08em; padding: 10px 12px; }
+      .hero-location { letter-spacing: 0.08em; }
       .hero-cta-row, .tasting-notes, .finale-actions { margin-top: 22px; }
       .hero-cta-row, .finale-actions, .pairing-btns { gap: 10px; }
       .btn-gold, .btn-ghost-light { padding: 12px 14px; font-size: 16px; line-height: 1.4; }
@@ -2281,7 +2265,7 @@
 
         <div class="inner-1500 hero-inner" id="hero-fg-layer">
           <div class="hero-top-row">
-            <span class="hero-crest-badge">GODIVA BELGIUM 1926 · JAMSIL LOTTE WORLD MALL</span>
+            <span class="hero-location">GODIVA BELGIUM 1926 · JAMSIL LOTTE WORLD MALL</span>
             <span class="vertical-rail">CHOCOLATE MOCHI EDITION</span>
           </div>
 
@@ -2476,7 +2460,7 @@
           </div>
 
           <div class="trio-showcase-grid">
-            <div class="trio-plate-frame fx-slide-left" id="trio-tilt-frame">
+            <div class="trio-plate-frame photo-motion from-bottom" id="trio-tilt-frame">
               <img
                 src="images/mochi-collection.webp"
                 alt="아몬드 프랄린, 생과일, 젤라또 모찌 3종을 한 접시에 담은 모습"
@@ -2514,7 +2498,7 @@
         <!-- 01. 아몬드 프랄린 — Horizontal Split-Slide Transition -->
         <article id="menu-praline" class="flavor-chapter flavor-praline">
           <div class="inner-1500 flavor-grid">
-            <div class="flavor-photo-card fx-slide-left">
+            <div class="flavor-photo-card photo-motion">
               <img
                 src="images/almond-praline.webp"
                 alt="초콜릿 아몬드 프랄린 모찌 단면과 구운 아몬드"
@@ -2580,7 +2564,7 @@
               </div>
             </div>
 
-            <div class="flavor-photo-card arch fx-iris-bloom">
+            <div class="flavor-photo-card arch photo-motion from-right">
               <img
                 src="images/chocolate-fruit.webp"
                 alt="생과일과 초콜릿, 찹쌀피가 층층이 보이는 초콜릿 생과일 모찌 단면"
@@ -2592,7 +2576,7 @@
         <!-- 03. 젤라또 — Chilled Frost Blur-to-Sharp Focus Transition -->
         <article id="menu-gelato" class="flavor-chapter flavor-gelato">
           <div class="inner-1500 flavor-grid">
-            <div class="flavor-photo-card fx-frost-focus">
+            <div class="flavor-photo-card photo-motion from-bottom">
               <img
                 src="images/gelato.webp"
                 alt="밝은 접시 위에 반으로 자른 차갑고 부드러운 젤라또 모찌 클로즈업"
@@ -3341,7 +3325,7 @@
       handleScroll();
 
       /* 11. IntersectionObserver for Diverse Motion Classes */
-      const fxEls = document.querySelectorAll(".fx-rise, .mask-line, .fx-slide-left, .fx-slide-right, .fx-iris-bloom, .fx-frost-focus, .fx-unfold-3d, .fx-observe");
+      const fxEls = document.querySelectorAll(".fx-rise, .mask-line, .fx-slide-left, .fx-slide-right, .fx-unfold-3d, .fx-observe");
       if ("IntersectionObserver" in window) {
         const io = new IntersectionObserver(
           function (entries) {
@@ -3355,6 +3339,15 @@
           { threshold: 0.14 }
         );
         fxEls.forEach(function (el) { io.observe(el); });
+
+        const photoObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            entry.target.classList.toggle("photo-outside", entry.intersectionRatio < 0.12);
+          });
+        }, { threshold: [0, 0.12] });
+        document.querySelectorAll(".photo-motion").forEach(function (photo) {
+          photoObserver.observe(photo);
+        });
       } else {
         fxEls.forEach(function (el) { el.classList.add("in-view"); });
       }
