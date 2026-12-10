@@ -126,7 +126,7 @@
     /* Fixed Glass Navigation */
     .top-nav {
       position: fixed;
-      top: 3px;
+      top: 0;
       left: 0;
       right: 0;
       z-index: 85;
@@ -218,7 +218,7 @@
     .mobile-drawer {
       display: none;
       position: fixed;
-      top: 71px;
+      top: 76px;
       left: 0;
       right: 0;
       z-index: 84;
@@ -226,6 +226,8 @@
       border-bottom: 1px solid var(--line-dark);
       padding: 16px 24px 24px;
     }
+
+    .top-nav.scrolled + .mobile-drawer { top: 68px; }
 
     .mobile-drawer.open {
       display: flex;
@@ -461,7 +463,7 @@
     .sec-hero {
       position: relative;
       min-height: 1080px;
-      padding-top: 79px;
+      padding-top: 76px;
       background: var(--brown-deep);
       color: var(--ivory);
       overflow: hidden;
@@ -507,7 +509,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: calc(1080px - 79px);
+      min-height: calc(1080px - 76px);
       will-change: transform, opacity;
     }
 
@@ -933,19 +935,17 @@
     .loupe-wrap {
       position: relative;
       width: 470px;
-      height: 470px;
       max-width: 100%;
+      aspect-ratio: 1;
       margin-top: 26px;
       border-radius: 50%;
-      padding: 14px;
       border: 1.5px dashed var(--gold);
       background: rgba(196, 163, 106, 0.08);
     }
 
     .loupe-circle {
-      position: relative;
-      width: 100%;
-      height: 100%;
+      position: absolute;
+      inset: 14px;
       border-radius: 50%;
       overflow: hidden;
       border: 2px solid var(--brown-deep);
@@ -1638,6 +1638,7 @@
     }
 
     .pairing-result {
+      line-height: 1.4;
       font-size: 15.5px;
       color: var(--ivory);
       transition: opacity 0.22s ease, transform 0.22s ease;
@@ -1651,7 +1652,8 @@
     .pairing-result strong {
       color: var(--gold-light);
       font-family: var(--font-serif);
-      margin-right: 8px;
+      display: block;
+      margin-bottom: 4px;
     }
 
     /* =====================================================================
@@ -2017,14 +2019,15 @@
     .modal-head h3 { font-family: var(--font-serif); font-size: 21px; color: var(--gold-light); }
 
     .modal-close {
+      display: grid;
+      place-items: center;
+      flex: 0 0 36px;
       background: transparent;
       border: 1px solid rgba(196, 163, 106, 0.45);
       color: var(--ivory);
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      font-size: 19px;
-      line-height: 1;
     }
 
     .modal-close:hover { background: var(--gold); color: var(--brown-ink); }
@@ -2185,7 +2188,7 @@
       .expand-frame { width: 100% !important; }
       .expand-frame img, .trio-plate-frame img, .flavor-photo-card img { height: clamp(210px, 62vw, 400px); }
       .cutting-fullbleed { height: clamp(280px, 55vw, 380px); }
-      .loupe-wrap { width: min(100%, 300px); height: auto; aspect-ratio: 1; margin: 20px auto 0; }
+      .loupe-wrap { width: min(100%, 300px); margin: 20px auto 0; }
       .layer-card, .flavor-praline .flavor-content-card, .trio-preview-panel,
       .moments-floating-card, .moments-pairing-bar, .store-ticket-head,
       .store-ticket-body, .previsit-card, .hero-floating-card, .hero-bottom-bar {
@@ -2198,7 +2201,9 @@
       .taste-card-btn { grid-template-columns: clamp(40px, 13vw, 64px) minmax(0, 1fr); padding: var(--mobile-card-padding); gap: 10px; }
       .taste-mini-thumb { width: 100%; height: auto; aspect-ratio: 1; }
       .taste-arrow-pill { grid-column: 2; justify-self: start; }
-      .moments-pairing-bar { flex-wrap: wrap; gap: 14px; }
+      .moments-pairing-bar { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .pairing-result { font-size: 14px; }
+      .store-ticket-head { gap: calc(var(--mobile-card-padding) + 2px); }
       .pairing-btn { padding: 10px; font-size: 14px; }
       .faq-panel-inner { padding: 0 var(--mobile-card-padding) var(--mobile-card-padding); }
       .faq-trigger { padding: 14px var(--mobile-card-padding); gap: 10px; font-size: 16px; }
@@ -2713,7 +2718,7 @@
               <button type="button" class="pairing-btn" data-pairing="tea">얼그레이 티</button>
             </div>
             <p class="pairing-result" id="pairing-result">
-              <strong>아몬드 프랄린 모찌 추천</strong> 깔끔한 아메리카노가 고소한 아몬드와 진한 가나슈의 균형을 살려줘요.
+              <strong>아몬드 프랄린 모찌 추천</strong> 깔끔한 커피가 아몬드의 고소함을 살려요.
             </p>
           </div>
         </div>
@@ -2884,7 +2889,11 @@
     <div class="modal-dialog">
       <div class="modal-head">
         <h3 id="map-modal-title">고디바 잠실 롯데월드몰점 위치</h3>
-        <button type="button" class="modal-close" id="close-map-modal" aria-label="지도 닫기">×</button>
+        <button type="button" class="modal-close" id="close-map-modal" aria-label="지도 닫기">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M3.5 3.5l7 7m0-7-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+        </button>
       </div>
       <div class="modal-body">
         <div id="store-leaflet-map"></div>
@@ -3132,9 +3141,9 @@
 
       /* 7. Section 7 Pairing Switcher with Smooth Fade */
       const pairingMap = {
-        americano: "<strong>아몬드 프랄린 모찌 추천</strong> 깔끔한 아메리카노가 고소한 아몬드와 진한 가나슈의 균형을 살려줘요.",
-        espresso: "<strong>젤라또 모찌 추천</strong> 따뜻한 에스프레소의 깊은 쌉싸름함과 차갑고 부드러운 젤라또의 대비가 매력적이에요.",
-        tea: "<strong>초콜릿 생과일 모찌 추천</strong> 향긋한 얼그레이 티가 초콜릿 속 생과일의 산뜻한 여운을 한층 돋워줘요."
+        americano: "<strong>아몬드 프랄린 모찌 추천</strong> 깔끔한 커피가 아몬드의 고소함을 살려요.",
+        espresso: "<strong>젤라또 모찌 추천</strong> 쌉싸름한 커피에 시원한 젤라또가 어울려요.",
+        tea: "<strong>초콜릿 생과일 모찌 추천</strong> 향긋한 얼그레이가 과일의 산뜻함을 살려요."
       };
       const pairingBtns = document.querySelectorAll(".pairing-btn");
       const pairingResult = document.getElementById("pairing-result");
